@@ -133,8 +133,7 @@ cd ~
 curl -sSfL https://raw.githubusercontent.com/coinbase/rosetta-cli/master/scripts/install.sh | sh -s
 ```
 
-The rosetta-cli binary is installed in `./bin/rosetta-cli`.
-
+The rosetta-cli binary is installed in `./bin/rosetta-cli`.  
 `./bin/rosetta-cli` 경로에 rosetta-cli 실행 파일이 설치됩니다.
 
 4-3. Update rosetta-cli config file
