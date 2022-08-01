@@ -1,6 +1,5 @@
 This wiki describes how to run rosetta-klaytn `check:data` test using rosetta-cli to check data consistency.
-In order to run the `check:data` test, you need four main things: Klaytn network, Archive EN, Rosetta server, and Rosetta cli tester.
-
+In order to run the `check:data` test, you need four main things: Klaytn network, Archive EN, Rosetta server, and Rosetta cli tester.  
 이 위키는 Klaytn 네트워크의 데이터 일관성을 확인하기 위해 rosetta-klaytn의 `check:data`를 수행하는 방법에 대해서 설명합니다.
 `check:data` 테스트를 수행하기 위해서는 크게 클레이튼 네트워크, 아카이브 EN, 로제타 서버 그리고 로제타 cli tester 이렇게 4가지가 필요합니다.
 
@@ -8,8 +7,7 @@ In order to run the `check:data` test, you need four main things: Klaytn network
 ## 1. Deploy Klaytn network to test
 
 You can use Cypress or Baobab networks for testing, or you can deploy a separate network for testing.
-If you want to configure the Klaytn network, you can use [klaytn-deploy](https://github.com/klaytn/klaytn-deploy) tool.
-
+If you want to configure the Klaytn network, you can use [klaytn-deploy](https://github.com/klaytn/klaytn-deploy) tool.  
 Cypress 혹은 Baobab 네트워크도 테스트에 사용될 수 있으며, 또한 직접 네트워크를 구성할 수도 있습니다.
 직접 네트워크를 구성하고 싶은 경우 [klaytn-deploy](https://github.com/klaytn/klaytn-deploy)을 사용할 수 있습니다.
 
@@ -18,8 +16,7 @@ Cypress 혹은 Baobab 네트워크도 테스트에 사용될 수 있으며, 또�
 
 To serve the rosetta-klaytn requests, you need an EN with `archive` mode.
 Also EN should serve `klay`, `debug`, `txpool`, `governance` and `admin` APIs.
-You can read [README.md](https://github.com/klaytn/rosetta-klaytn#for-klaytn-node) for details.
-
+You can read [README.md](https://github.com/klaytn/rosetta-klaytn#for-klaytn-node) for details.  
 rosetta-klaytn 요청을 서빙하기 위해서는 `archive` 모드로 띄운 EN 노드가 필요합니다.
 또한 EN 노드는 `klay`, `debug`, `txpool`, `governance` 그리고 `admin` API를 제공해야 합니다.
 더욱 자세한 내용은 [README.md](https://github.com/klaytn/rosetta-klaytn#for-klaytn-node)를 참고하시기 바랍니다.
