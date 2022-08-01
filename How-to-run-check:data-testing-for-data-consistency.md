@@ -103,10 +103,10 @@ git clone https://github.com/klaytn/rosetta-klaytn.git
 ```
 
 For [Baobab Testnet](https://github.com/klaytn/rosetta-klaytn/blob/dev/rosetta-cli-conf/testnet/bootstrap_balances.json) and [Cypress Mainnet](https://github.com/klaytn/rosetta-klaytn/blob/dev/rosetta-cli-conf/mainnet/bootstrap_balances.json), bootstrap_balances.json files are already created from each genesis block, but for a network deployed separately, a bootstrap balance file must be created.
-If you are testing Baoaba Testnet or Cypress Mainnet, skip the steps below and proceed to 4-2.  
+If you are testing Baoaba Testnet or Cypress Mainnet, skip the steps below and proceed to [4-2](https://github.com/klaytn/rosetta-klaytn/wiki/How-to-run-check:data-testing-for-data-consistency#4-2-install-rosetta-cli).  
 [Cypress 메인넷](https://github.com/klaytn/rosetta-klaytn/blob/dev/rosetta-cli-conf/mainnet/bootstrap_balances.json)이나 [Baobab 테스트넷](https://github.com/klaytn/rosetta-klaytn/blob/dev/rosetta-cli-conf/testnet/bootstrap_balances.json)의 경우, 각 네트워크의 제네시스 블록으로부터 생성된 bootstrap_balances.json 파일이 제공됩니다.
 하지만 직접 네트워크를 띄운 경우에는 별도로 bootstrap_balances.json 파일을 생성해야 합니다.
-Cypress 메인넷이나 Baobab 테스트넷에서 테스트를 하는 경우에는 아래의 단계를 생략하고 4-2를 이어서 진행하시기 바랍니다.
+Cypress 메인넷이나 Baobab 테스트넷에서 테스트를 하는 경우에는 아래의 단계를 생략하고 [4-2](https://github.com/klaytn/rosetta-klaytn/wiki/How-to-run-check:data-testing-for-data-consistency#4-2-install-rosetta-cli)를 이어서 진행하시기 바랍니다.
 
 To create a bootstrap balance file, you need to replace [rosetta-klaytn/klaytn/genesis_files/localnet.json](https://github.com/klaytn/rosetta-klaytn/blob/dev/klaytn/genesis_files/localnet.json) file with genesis block of your network.
 If you use klaytn-deploy tool, you can see genesis block in `homi-output-cn/scripts/genesis.json`.  
