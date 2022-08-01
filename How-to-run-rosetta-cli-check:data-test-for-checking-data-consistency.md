@@ -22,8 +22,7 @@ rosetta-klaytn 요청을 서빙하기 위해서는 `archive` 모드로 띄운 EN
 더욱 자세한 내용은 [README.md](https://github.com/klaytn/rosetta-klaytn#for-klaytn-node)를 참고하시기 바랍니다.
 
 Once you have your EN ready with this configuration, synchronize all data on the network you want to test.
-This EN node will serve API requests sent by rosetta-klaytn when running `check:data` tests.
-
+This EN node will serve API requests sent by rosetta-klaytn when running `check:data` tests.  
 EN을 위한 구성이 완료되었다면, 네트워크의 데이터를 모두 싱크해야 합니다.
 이 EN 노드는 `check:data` 테스트를 수행할 때, rosetta-klaytn에서 보내는 요청을 처리할 것입니다.
 
@@ -31,16 +30,14 @@ EN을 위한 구성이 완료되었다면, 네트워크의 데이터를 모두 �
 ## 3. Run a rosetta-klaytn server with online mode
 
 You need to start a rosetta server that provides Klaytn's Rosetta API with `online` mode.
-(If you run a server with `offline` mode, server can not serve DATA API provides the ability to access blockchain data)
-
+(If you run a server with `offline` mode, server can not serve DATA API provides the ability to access blockchain data)  
 Klaytn의 로제타 API를 제공하는 로제타 서버는 `online` 모드로 실행해야 합니다.
 (만약 `offline` 모드로 실행하면 블록체인의 데이터를 조회하는 DATA API를 서빙할 수 없습니다.)
 
 To run Rosetta Server, you can use your local computer or AWS instance.
 If you want to use AWS, you must create an AWS instance, and the specification recommends using a `c5.2xlarge` instance type.
 The instance type can be adjusted according to the concurrency to be used during testing and the amount of test data.
-Also the Docker and Git must be installed on the machine where you want to run Rosetta Server.
-
+Also the Docker and Git must be installed on the machine where you want to run Rosetta Server.  
 로컬 컴퓨터 혹은 AWS 인스턴스를 사용하여 로제타 서버를 띄울 수 있습니다.
 만약 AWS를 사용한다면, 인스턴스를 생성해야 하며 `c5.2xlarge` 인스턴스 타입 사용을 권장합니다.
 인스턴스 타입은 테스트 데이터의 양과 테스트를 수행하는 병렬의 정도에 따라서 조절할 수 있습니다.
@@ -48,16 +45,14 @@ Also the Docker and Git must be installed on the machine where you want to run R
 
 Now that the machine that will run the Rosetta Server is ready, you can start the Rosetta Server.
 You can launch the server using a pre-built Docker image, or build it directly from the source code to launch the server.
-Using pre-built Docker is explained here, and how to build directly from source code, please refer to the [README.md](https://github.com/klaytn/rosetta-klaytn#from-source) file.
-
+Using pre-built Docker is explained here, and how to build directly from source code, please refer to the [README.md](https://github.com/klaytn/rosetta-klaytn#from-source) file.  
 이 모든 것이 준비가 되었다면 로제타 서버를 띄울 준비가 되었습니다.
 로제타는 기존에 빌드된 도커 이미지를 사용하여 띄울 수도 있고 직접 소스코드에서 빌드하여 시작할 수도 있습니다.
 기존에 빌드되어 제공되는 도커 이미지를 사용하는 방법이 이 페이지에서 설명될 예정이며, 소스코드에서 직접 빌드하는 방법은 [README.md](https://github.com/klaytn/rosetta-klaytn#from-source)를 참고하시기 바랍니다.
 
 ### 3-1. Download pre-built image
 
-You can download a pre-built Docker image with below command.
-
+You can download a pre-built Docker image with below command.  
 아래의 커맨드를 사용하여 기존에 빌드된 도커 이미지를 다운로드 합니다.
 
 ```
@@ -69,8 +64,7 @@ curl -sSfL https://raw.githubusercontent.com/klaytn/rosetta-klaytn/master/instal
 You start a Rosetta server with Docker container now with `make run-local-remote -e "ken=http://x.x.x.x:8551"`.
 If your network is Cypress mainnet or Baobab testnet, you can use command `make run-mainnet-remote` or `make run-testnet-remote` instead of `make run-local-remote`.
 Here, it is assumed that the test is performed using a network that is deployed separately.
-If you are using Cypress or Baobab, replace `local` as described below with `mainnet` or `testnet`.
-
+If you are using Cypress or Baobab, replace `local` as described below with `mainnet` or `testnet`.  
 `make run-local-remote -e "ken=http://x.x.x.x:8551"`로 로제타 서버를 시작합니다.
 만약 Cypress 메인넷이나 Baobaba 테스트넷을 테스트에 사용하는 경우 `make run-local-remote` 대신 `make run-mainnet-remote` 혹은 `make run-testnet-remote`를 사용해야 합니다.
 이 페이지에서는 별도로 구성한 네트워크를 사용하여 테스트를 한다고 가정하고 설명합니다.
@@ -80,20 +74,17 @@ If you are using Cypress or Baobab, replace `local` as described below with `mai
 make run-local-remote -e "ken=http://x.x.x.x:8551"
 ```
 
-If you are using MacOS M1, you need to use `make run-local-remote-m1 -e "ken=http://x.x.x.x:8551"` which has additional `--platform linux/amd64` flag.
-
+If you are using MacOS M1, you need to use `make run-local-remote-m1 -e "ken=http://x.x.x.x:8551"` which has additional `--platform linux/amd64` flag.  
 만약 MacOS M1 머신에서 실행하는 경우에는 `--platform linux/amd64` 플래그가 추가된 `make run-local-remote-m1 -e "ken=http://x.x.x.x:8551"` 커맨드를 사용해야 합니다.
 
-If you want to modify the port used by rosetta-klaytn, you can run docker directly as follows:
-
+If you want to modify the port used by rosetta-klaytn, you can run docker directly as follows:  
 만약 서버가 사용하는 포트를 변경하고 싶은 경우에는 아래와 같이 직접 도커를 실행할 수 있습니다.
 
 ```
 docker run -d --rm --ulimit "nofile=100000:100000" -e "MODE=ONLINE" -e "NETWORK=LOCAL" -e "PORT=8080" -e "KEN=http://{EN URL}:{RPC PORT}" -p 8080:8080 -p 30303:30303 rosetta-klaytn:latest
 ```
 
-Now you are ready to serve Rosetta API request at 8080 port.
-
+Now you are ready to serve Rosetta API request at 8080 port.  
 자 이제 로제타 API 요청을 8080 포트에서 서빙할 준비가 되었습니다.
 
 
@@ -102,8 +93,7 @@ Now you are ready to serve Rosetta API request at 8080 port.
 ### 4-1. Create bootstrap balance file
 
 When running the `check:data` test, the balance information at genesis block is required.
-To generate balance file, you need to clone `rosetta-klaytn` source code:
-
+To generate balance file, you need to clone `rosetta-klaytn` source code:  
 `check:data` 테스트를 수행하기 위해서는 0번 블록인 제네시스 블록에서의 잔액 정보가 필요합니다.
 0번 블록에서의 잔액 정보를 포함하는 bootstrap balance 파일을 생성하기 위해서 `rosetta-klaytn` 소스코드를 클론합니다.
 
@@ -113,33 +103,29 @@ git clone https://github.com/klaytn/rosetta-klaytn.git
 ```
 
 For [Baobab Testnet](https://github.com/klaytn/rosetta-klaytn/blob/dev/rosetta-cli-conf/testnet/bootstrap_balances.json) and [Cypress Mainnet](https://github.com/klaytn/rosetta-klaytn/blob/dev/rosetta-cli-conf/mainnet/bootstrap_balances.json), bootstrap_balances.json files are already created from each genesis block, but for a network deployed separately, a bootstrap balance file must be created.
-If you are testing Baoaba Testnet or Cypress Mainnet, skip the steps below and proceed to 4-2.
-
+If you are testing Baoaba Testnet or Cypress Mainnet, skip the steps below and proceed to 4-2.  
 [Cypress 메인넷](https://github.com/klaytn/rosetta-klaytn/blob/dev/rosetta-cli-conf/mainnet/bootstrap_balances.json)이나 [Baobab 테스트넷](https://github.com/klaytn/rosetta-klaytn/blob/dev/rosetta-cli-conf/testnet/bootstrap_balances.json)의 경우, 각 네트워크의 제네시스 블록으로부터 생성된 bootstrap_balances.json 파일이 제공됩니다.
 하지만 직접 네트워크를 띄운 경우에는 별도로 bootstrap_balances.json 파일을 생성해야 합니다.
 Cypress 메인넷이나 Baobab 테스트넷에서 테스트를 하는 경우에는 아래의 단계를 생략하고 4-2를 이어서 진행하시기 바랍니다.
 
 To create a bootstrap balance file, you need to replace [rosetta-klaytn/klaytn/genesis_files/localnet.json](https://github.com/klaytn/rosetta-klaytn/blob/dev/klaytn/genesis_files/localnet.json) file with genesis block of your network.
-If you use klaytn-deploy tool, you can see genesis block in `homi-output-cn/scripts/genesis.json`.
-
+If you use klaytn-deploy tool, you can see genesis block in `homi-output-cn/scripts/genesis.json`.  
 bootstrap balance 파일을 생성하려면 [rosetta-klaytn/klaytn/genesis_files/localnet.json](https://github.com/klaytn/rosetta-klaytn/blob/dev/klaytn/genesis_files/localnet.json) 파일을 직접 구성한 네트워크의 제네시스 블록의 내용으로 대체해야 합니다.
 만약 klaytn-deploy 툴을 사용한다면 `homi-output-cn/scripts/genesis.json`에서 제네시스 블록 정보를 찾을 수 있습니다.
 
-When you done to replace `localnet.json` file, you can run bleow:
+When you done to replace `localnet.json` file, you can run bleow:  
 `localnet.json` 파일의 내용을 대체한 이후 아래의 커맨드를 실행합니다.
 ```
 cd rosetta-klaytn
 make update-bootstrap-balances
 ```
 
-Now you can see updated [rosetta-klaytn/rosetta-cli-conf/localnet/bootstrap_balances.json](https://github.com/klaytn/rosetta-klaytn/blob/dev/rosetta-cli-conf/localnet/bootstrap_balances.json) file.
-
+Now you can see updated [rosetta-klaytn/rosetta-cli-conf/localnet/bootstrap_balances.json](https://github.com/klaytn/rosetta-klaytn/blob/dev/rosetta-cli-conf/localnet/bootstrap_balances.json) file.  
 위 커맨드 실행이 완료되면 업데이트된 [rosetta-klaytn/rosetta-cli-conf/localnet/bootstrap_balances.json](https://github.com/klaytn/rosetta-klaytn/blob/dev/rosetta-cli-conf/localnet/bootstrap_balances.json) 파일을 확인할 수 있습니다.
 
 ### 4-2. Install rosetta-cli
 
-To download a latest binary, run:
-
+To download a latest binary, run:  
 최신 바이너리를 다운로드하기 위하여 아래 커맨드를 실행합니다.
 
 ```
@@ -153,16 +139,14 @@ The rosetta-cli binary is installed in `./bin/rosetta-cli`.
 
 4-3. Update rosetta-cli config file
 
-Before running the test, [rosetta-klaytn/rosetta-cli-conf/localnet/config.json](https://github.com/klaytn/rosetta-klaytn/blob/dev/rosetta-cli-conf/localnet/config.json) need to be modified.
-
+Before running the test, [rosetta-klaytn/rosetta-cli-conf/localnet/config.json](https://github.com/klaytn/rosetta-klaytn/blob/dev/rosetta-cli-conf/localnet/config.json) need to be modified.  
 테스트 수행에 앞서, [rosetta-klaytn/rosetta-cli-conf/localnet/config.json](https://github.com/klaytn/rosetta-klaytn/blob/dev/rosetta-cli-conf/localnet/config.json) 파일을 수정합니다.
 
 ```
 vi rosetta-klaytn/rosetta-cli-conf/localnet/config.json
 ```
 
-You can modify below informations:
-
+You can modify below informations:  
 아래의 정보를 수정할 수 있습니다.
 ```
 {
@@ -180,8 +164,7 @@ You can modify below informations:
 }
 ```
 
-If you want to define end block number, you can define `index` in `end_conditions` in `data`.
-
+If you want to define end block number, you can define `index` in `end_conditions` in `data`.  
 테스트를 종료 조건으로 블록 번호를 사용하고 싶다면 conf.json의 `data`, `end_conditions`에 `index` 필드로 정의할 수 있습니다.
 ```
 {
@@ -198,8 +181,7 @@ If you want to define end block number, you can define `index` in `end_condition
 ```
 
 `construction` will not be used for `check:data` testing, so you don't need to care about it.
-If you do not define `data.end_conditions.index`, `check:data` will not end the test and will continue testing along the latest block.
-
+If you do not define `data.end_conditions.index`, `check:data` will not end the test and will continue testing along the latest block.  
 `construction`에 정의된 내용들은 `check:data` 테스트에서 사용되지 않기 때문에 신경쓰지 않아도 됩니다.
 만약에 `data.end_conditions.index`가 정의되지 않으면, 테스트는 종료되지 않고 네트워크를 최신 블록을 계속 따라가면서 테스트가 수행됩니다.
 
@@ -207,8 +189,7 @@ If you do not define `data.end_conditions.index`, `check:data` will not end the 
 
 Now you are ready to run `check:data` testing.
 Don't forget you should remove check:data testing data directory whenever you run the test, otherwise test cannot run correctly.
-In [rosetta-cli-conf/localnet/config.json](https://github.com/klaytn/rosetta-klaytn/blob/dev/rosetta-cli-conf/localnet/config.json), `data_directory` is defined (default is `cli-data-localnet`).
-
+In [rosetta-cli-conf/localnet/config.json](https://github.com/klaytn/rosetta-klaytn/blob/dev/rosetta-cli-conf/localnet/config.json), `data_directory` is defined (default is `cli-data-localnet`).  
 이제 `check:data` 테스트를 수행할 준비가 되었습니다.
 `check:data`를 수행할 때마다 기존에 생성된 데이터 디렉토리를 삭제되어야 한다는 것을 잊지 않기 바랍니다.
 [rosetta-cli-conf/localnet/config.json](https://github.com/klaytn/rosetta-klaytn/blob/dev/rosetta-cli-conf/localnet/config.json) 파일에 `data_directory`는 정의되어 있으며 디폴트는 `cli-data-localnet` 입니다.
@@ -219,8 +200,7 @@ cd ~/bin && rm -rf cli-data-localnet
 ```
 
 During the testing, you can see the data logs in the `cli-data-localnet/check-data` like below.
-The directory name after `cli-data-localnet/check-data` changes every time a test is performed, so please check the appropriate directory path.
-
+The directory name after `cli-data-localnet/check-data` changes every time a test is performed, so please check the appropriate directory path.  
 테스트 수행 중에 `cli-data-localnet/check-data`에 있는 로그를 아래와 같이 확인할 수 있습니다.
 `cli-data-localnet/check-data` 이후에 나오는 디렉토리 이름은 테스트를 수행할 때마다 변경되므로 디렉토리 경로를 확인하시기 바랍니다.
 
@@ -232,8 +212,7 @@ tail -f cli-data-localnet/check-data/e87bbd4b594585b92201c6b2fba5fbaa6a12a702416
 
 ## 5. Check the testing report
 
-When the test ends because the test end_condition is satisfied, a test report is output.
-
+When the test ends because the test end_condition is satisfied, a test report is output.  
 end_condition이 만족되어 테스트가 종료되면 테스트 리포트가 출력됩니다.
 
 ```
@@ -260,10 +239,8 @@ Success: Index End Condition [Index: 257200]
 +--------------------+--------------------------------+--------+
 ```
 
-If there were no errors in performing the test, it can be considered that data consistency for block rewards, transaction fees, account balance changes, and fee burning is satisfied.
-
+If there were no errors in performing the test, it can be considered that data consistency for block rewards, transaction fees, account balance changes, and fee burning is satisfied.  
 테스트를 수행하는데 에러가 없었다면 블록 리워드, 트랜잭션 수수료, 계정 잔액 변화 그리고 수수료 버닝에 대한 데이터 일관성를 만족한다고 생각할 수 있습니다.
 
-This is how to check data consistency through rosetta-klaytn `check:data` test, hope it was helpful.
-
+This is how to check data consistency through rosetta-klaytn `check:data` test, hope it was helpful.  
 여기까지가 rosetta-klaytn의 `check:data` 테스트를 통해 네트워크 데이터 일관성을 확인하는 방법에 대한 설명이었는데, 많은 도움이 되었기 바랍니다.
