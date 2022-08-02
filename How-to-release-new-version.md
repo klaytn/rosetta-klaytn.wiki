@@ -47,7 +47,7 @@ When the approved PR is merged, the production version is deployed, and you shou
 
 ```
 git checkout master && git pull upstream master
-make build-release
+make build-release -e "version=vx.x.x"
 ```
 
 If the machine what you used is Apple M1, use the `make build-release-m1` command.  
