@@ -35,13 +35,31 @@ Klaytn의 로제타 API를 제공하는 로제타 서버는 `online` 모드로 �
 (만약 `offline` 모드로 실행하면 블록체인의 데이터를 조회하는 DATA API를 서빙할 수 없습니다.)
 
 To run Rosetta Server, you can use your local computer or AWS instance.
-If you want to use AWS, you must create an AWS instance, and the specification recommends using a `c5.2xlarge` instance type.
-The instance type can be adjusted according to the concurrency to be used during testing and the amount of test data.
-Also the Docker and Git must be installed on the machine where you want to run Rosetta Server.  
+If you want to use AWS, the specification recommends using a `c5.2xlarge` instance type.
+The instance type can be adjusted according to the concurrency to be used during testing and the amount of test data.  
 로컬 컴퓨터 혹은 AWS 인스턴스를 사용하여 로제타 서버를 띄울 수 있습니다.
-만약 AWS를 사용한다면, 인스턴스를 생성해야 하며 `c5.2xlarge` 인스턴스 타입 사용을 권장합니다.
+만약 AWS를 사용한다면, `c5.2xlarge` 인스턴스 타입 사용을 권장합니다.
 인스턴스 타입은 테스트 데이터의 양과 테스트를 수행하는 병렬의 정도에 따라서 조절할 수 있습니다.
-또한 로제타 서버를 띄우는 머신에는 Docker와 Git이 설치되어 있어야 합니다.
+
+Also the Docker, Git and Go must be installed on the machine where you want to run Rosetta Server.  
+또한 로제타 서버를 띄우는 머신에는 Docker와 Git 그리고 Go가 설치되어 있어야 합니다.
+
+```
+// Install Docker
+sudo yum update -y && sudo amazon-linux-extras install docker && sudo service docker start
+
+// Install Git
+sudo yum update -y && sudo yum install git -y
+
+// Install latest go lang
+wget https://storage.googleapis.com/golang/getgo/installer_linux
+chmod +x ./installer_linux
+./installer_linux 
+source ~/.bash_profile
+```
+
+Go must be installed at version 1.18 or higher, and when using `yum install go`, version 1.16 is installed, so install the latest version as above.  
+go는 1.18 버전 이상으로 설치해야 하며, `yum install go`를 사용할 경우 1.16 버전이 설치되기 때문에 위와 같이 최신 버전으로 설치합니다.
 
 Now that the machine that will run the Rosetta Server is ready, you can start the Rosetta Server.
 You can launch the server using a pre-built Docker image, or build it directly from the source code to launch the server.
@@ -61,28 +79,22 @@ curl -sSfL https://raw.githubusercontent.com/klaytn/rosetta-klaytn/master/instal
 
 ### 3-2. Launch Rosetta server
 
-You start a Rosetta server with Docker container now with `make run-local-remote -e "ken=http://x.x.x.x:8551"`.
-If your network is Cypress mainnet or Baobab testnet, you can use command `make run-mainnet-remote` or `make run-testnet-remote` instead of `make run-local-remote`.
+You start a Rosetta server with Docker container now.
+If your network is Cypress mainnet or Baobab testnet, replace `"NETWORK=LOCAL"` to `"NETWORK=MAINNET"` or `"NETWORK=TESTNET"`.
 Here, it is assumed that the test is performed using a network that is deployed separately.
-If you are using Cypress or Baobab, replace `local` as described below with `mainnet` or `testnet`.  
-`make run-local-remote -e "ken=http://x.x.x.x:8551"`로 로제타 서버를 시작합니다.
-만약 Cypress 메인넷이나 Baobaba 테스트넷을 테스트에 사용하는 경우 `make run-local-remote` 대신 `make run-mainnet-remote` 혹은 `make run-testnet-remote`를 사용해야 합니다.
+도커 컨테인로 이제 로제타 서버를 시작할 수 있습니다.
+만약 Cypress 메인넷이나 Baobab 테스트넷을 테스트에 사용하는 경우 `"NETWORK=LOCAL"` 을 `"NETWORK=MAINNET"` 이나 `"NETWORK=TESTNET"` 로 대치하세요.
 이 페이지에서는 별도로 구성한 네트워크를 사용하여 테스트를 한다고 가정하고 설명합니다.
-만약 Cypress나 Baobab을 사용하는 경우라면 아래의 내용에서 설명되는 내용에서 `local` 을 `mainnet` 혹은 `testnet` 으로 대치하세요.
 
-```
-make run-local-remote -e "ken=http://x.x.x.x:8551"
-```
-
-If you are using MacOS M1, you need to use `make run-local-remote-m1 -e "ken=http://x.x.x.x:8551"` which has additional `--platform linux/amd64` flag.  
-만약 MacOS M1 머신에서 실행하는 경우에는 `--platform linux/amd64` 플래그가 추가된 `make run-local-remote-m1 -e "ken=http://x.x.x.x:8551"` 커맨드를 사용해야 합니다.
-
-If you want to modify the port used by rosetta-klaytn, you can run docker directly as follows:  
-만약 서버가 사용하는 포트를 변경하고 싶은 경우에는 아래와 같이 직접 도커를 실행할 수 있습니다.
+The command below will start the Rosetta Server in online mode using an EN node on your local network.  
+아래의 커맨드는 local 네트워크의 EN 노드를 사용하여 online 모드로 로제타 서버를 시작합니다. 
 
 ```
 docker run -d --rm --ulimit "nofile=100000:100000" -e "MODE=ONLINE" -e "NETWORK=LOCAL" -e "PORT=8080" -e "KEN=http://{EN URL}:{RPC PORT}" -p 8080:8080 -p 30303:30303 rosetta-klaytn:latest
 ```
+
+If you are using MacOS M1, you need to add `--platform linux/amd64` flag.  
+만약 MacOS M1 머신에서 실행하는 경우에는 `--platform linux/amd64` 플래그를 추가해야 합니다.
 
 Now you are ready to serve Rosetta API request at 8080 port.  
 자 이제 로제타 API 요청을 8080 포트에서 서빙할 준비가 되었습니다.
@@ -113,8 +125,25 @@ If you use klaytn-deploy tool, you can see genesis block in `homi-output-cn/scri
 bootstrap balance 파일을 생성하려면 [rosetta-klaytn/klaytn/genesis_files/localnet.json](https://github.com/klaytn/rosetta-klaytn/blob/dev/klaytn/genesis_files/localnet.json) 파일을 직접 구성한 네트워크의 제네시스 블록의 내용으로 대체해야 합니다.
 만약 klaytn-deploy 툴을 사용한다면 `homi-output-cn/scripts/genesis.json`에서 제네시스 블록 정보를 찾을 수 있습니다.
 
+When sending a file from to a remote AWS instance, you can do something like this:  
+로컬에서 원격의 AWS 인스턴스에 데이터를 전송할 때는 아래와 같이 할 수 있습니다.
+
+```
+// Need to type below command in local computer
+// This will send genesis.json file to remote, and you can find the genesis file in `/home/ec2-user` path.
+scp -i ~/.ssh/klaytn-cell.pem homi-output-cn/scripts/genesis.json ec2-user@x.x.x.x:/home/ec2-user
+```
+
+Replace the `rosetta-klaytn/klaytn/genesis_files/localnet.json` file with the received genesis file.  
+`rosetta-klaytn/klaytn/genesis_files/localnet.json` 파일을 전송받은 genesis 파일로 대체합니다.
+
+```
+rm -rf ~/rosetta-klaytn/klaytn/genesis_files/localnet.json && mv /home/ec2-user/genesis.json ~/rosetta-klaytn/klaytn/genesis_files/localnet.json
+```
+
 When you done to replace `localnet.json` file, you can run bleow:  
 `localnet.json` 파일의 내용을 대체한 이후 아래의 커맨드를 실행합니다.
+
 ```
 cd rosetta-klaytn
 make update-bootstrap-balances
@@ -145,26 +174,9 @@ Before running the test, [rosetta-klaytn/rosetta-cli-conf/localnet/config.json](
 vi rosetta-klaytn/rosetta-cli-conf/localnet/config.json
 ```
 
-You can modify below informations:  
-아래의 정보를 수정할 수 있습니다.
-```
-{
-  ...
-  "online_url": "http://localhost:8080", // need to update with your rosetta API server
-  ...
-  "data": {
-    ...
-    "end_conditions": {
-      "reconciliation_coverage": {
-        "coverage": 0.95
-      }
-    }
-  }
-}
-```
-
 If you want to define end block number, you can define `index` in `end_conditions` in `data`.  
 테스트를 종료 조건으로 블록 번호를 사용하고 싶다면 conf.json의 `data`, `end_conditions`에 `index` 필드로 정의할 수 있습니다.
+
 ```
 {
   ...
