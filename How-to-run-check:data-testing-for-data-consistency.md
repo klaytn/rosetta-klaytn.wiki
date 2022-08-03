@@ -184,6 +184,7 @@ If you want to define end block number, you can define `index` in `end_condition
   ...
   "data": {
     ...
+    "bootstrap_balances": "bootstrap_balances.json",
     "end_conditions": {
       "index": 100
     }
@@ -195,6 +196,21 @@ If you want to define end block number, you can define `index` in `end_condition
 If you do not define `data.end_conditions.index`, `check:data` will not end the test and will continue testing along the latest block.  
 `construction`에 정의된 내용들은 `check:data` 테스트에서 사용되지 않기 때문에 신경쓰지 않아도 됩니다.
 만약에 `data.end_conditions.index`가 정의되지 않으면, 테스트는 종료되지 않고 네트워크를 최신 블록을 계속 따라가면서 테스트가 수행됩니다.
+
+If you want to test a specific block range, specify `start_index` as shown below and delete `"bootstrap_balances": "bootstrap_balances.json",`.
+If there is no `start_index`, the test is performed from block 0.  
+만약 특정 블록 구간을 테스트하고 싶은 경우에는 아래와 같이 `start_index`를 지정하고 `"bootstrap_balances": "bootstrap_balances.json",` 을 삭제해야 합니다.
+`start_index`가 없는 경우에는 0번 블록부터 테스트를 수행합니다.
+
+```
+  "data": {
+    "start_index": 10,
+    ...
+    "historical_balance_disabled": false,
+    "end_conditions": {
+      "index": 100
+    }
+```
 
 ### 4-4. Run `check:data` testing
 
